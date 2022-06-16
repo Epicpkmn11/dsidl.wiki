@@ -19,3 +19,23 @@ dsidl supports simplistic scripts to download multiple files by creating your QR
 }
 ```
 ![Example QR of the above JSON](https://user-images.githubusercontent.com/41608708/173997762-4bd3107e-095c-46ce-822a-1d05326c9e74.png)
+
+## External scripts
+You can also make an external script that is simply referenced by the QR code. This can be useful if you want to be able to change the script with the same QR or if your script is too large to fit in a QR code.
+
+To start the script you must create a QR like the following:
+```json
+{
+    "dsidl:src": "https://gist.githubusercontent.com/Epicpkmn11/ac5100d1d78897198e6d23957bbad2b1/raw/3e02ad0cdf8d04002fd988f6b7f8d19a2b8c07ca/example.json"
+}
+```
+![Example QR of the above JSON](https://user-images.githubusercontent.com/41608708/174103805-c384a549-b0dd-4d51-ae27-955a44e80bb3.png)
+
+Then the file pointed to must have the following structure:
+```json
+{
+    "dsidl": 1,
+    "script": []
+}
+```
+The value of `"script"` can be any script as described [above](#examples). `"dsidl"` must be `1`, this is used to check that it's a supported script.
