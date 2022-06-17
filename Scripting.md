@@ -39,3 +39,17 @@ Then the file pointed to must have the following structure:
 }
 ```
 The value of `"script"` can be any script as described [above](#examples). `"dsidl"` must be `1`, this is used to check that it's a supported script.
+
+## Advanced
+Instead of strings it's also possible to use an object which allows additional download options. Currently supported are:
+```json
+{
+    "url": "https://example.com",
+    "msg": "This is an example, it will skip the download if the file already exists.",
+    "overwrite": false
+}
+```
+- `url` - The same as providing a string normally
+- `msg` - An additional message to print out, the same as a non-URL string normally
+- `overwrite` - A boolean that when `false` will make the file be skipped if it already exists
+   - Only compatible with object type scripts as the absolute file path must be specified
